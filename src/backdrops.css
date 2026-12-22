@@ -1,0 +1,45 @@
+/* =====================================================================
+   Photo backdrops: category sections, category banner, product cards.
+   Loaded by Shop.jsx (import '../backdrops.css'), nothing to paste elsewhere.
+   ===================================================================== */
+
+/* the blurred collage layer (made of the category's own product photos) */
+.cat-bg { position: absolute; inset: 0; display: flex; z-index: 0; pointer-events: none; overflow: hidden; }
+.cat-bg > i:nth-child(n+5) { display: none; }
+.cat-bg > i { flex: 1; background-size: cover; background-position: center; filter: blur(20px) saturate(1.5); transform: scale(1.3); opacity: .85; }
+
+/* "Best of <category>" rows */
+.cat-section { position: relative; overflow: hidden; }
+.cat-section > :not(.cat-bg) { position: relative; z-index: 1; }
+.cat-section .cat-bg::after { content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 38%, transparent) 0%, color-mix(in srgb, var(--surface) 72%, transparent) 100%); }
+.cat-section .panel-title { background: transparent; border-bottom-color: transparent; color: var(--text); }
+.cat-section .panel-title b { font-size: 1.3rem; letter-spacing: -.02em; }
+.cat-section .hrow { padding-top: .35rem; }
+
+/* big banner at the top of a category page */
+.cat-banner { position: relative; overflow: hidden; border-radius: 22px; min-height: clamp(130px, 11vw, 190px); display: flex; align-items: center;
+  padding: clamp(1.25rem, 3vw, 2.5rem); margin-bottom: 1.1rem; color: #fff; box-shadow: var(--shadow-lg); background: linear-gradient(120deg, #4f46e5, #7c3aed); }
+.cat-banner .cat-bg > i { opacity: 1; filter: blur(14px) saturate(1.4); }
+.cat-banner .cat-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,23,42,.82) 0%, rgba(15,23,42,.45) 55%, rgba(15,23,42,.15) 100%); }
+.cat-banner-text { position: relative; z-index: 1; display: flex; align-items: center; gap: 1.1rem; }
+.cat-banner-text h1 { color: #fff; font-size: clamp(1.8rem, 3vw, 2.8rem); letter-spacing: -.03em; }
+.cat-banner-text p { margin: .15rem 0 0; opacity: .9; }
+.cat-banner-emoji { font-size: clamp(2.6rem, 5vw, 4.2rem); filter: drop-shadow(0 8px 16px rgba(0,0,0,.35)); }
+
+/* product photo: blurred copy of the same photo behind it, so no flat white side bars */
+.pimg { position: relative; border-radius: 14px; overflow: hidden; }
+.pimg.big { border-radius: 20px; }
+.pimg.has-img::before { content: ''; position: absolute; inset: -16px; background: var(--img) center / cover no-repeat; filter: blur(18px) saturate(1.35); opacity: .75; }
+.pimg.has-img .art { background: transparent !important; }
+
+html[data-theme="dark"] .cat-section .cat-bg::after {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 52%, transparent) 0%, color-mix(in srgb, var(--surface) 82%, transparent) 100%); }
+
+/* ---------- category tiles on the home page: photo of the category behind the name ---------- */
+.tile.photo { position: relative; overflow: hidden; min-height: clamp(120px, 11vw, 185px); display: flex; align-items: flex-end; justify-content: flex-start;
+  text-align: left; padding: .9rem 1rem; color: #fff; border-color: transparent; background-color: #1e293b; }
+.tile.photo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,23,42,0) 30%, rgba(15,23,42,.82) 100%); }
+.tile.photo i { display: none; }
+.tile.photo span { position: relative; z-index: 1; font-size: 1.1rem; font-weight: 800; letter-spacing: -.01em; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+.tile.photo:hover { color: #fff; }
